@@ -183,3 +183,11 @@ footer p {
     white-space: nowrap;
     border: 0;
 }
+
+@media (max-width: 480px) {
+    header ul {
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+    }
+}
