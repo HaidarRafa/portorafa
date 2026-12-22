@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import Projects from '../components/Projects.astro';
 import { site } from '../data/site';
 
 const title = `${site.name} — ${site.role}`;
@@ -13,18 +14,7 @@ const description = site.description;
     <Header />
     <main id="konten" tabindex="-1">
         <Hero />
-
-        <section class="stage-stub" id="proyek" aria-labelledby="proyek-title">
-            <div class="stage-stub__inner container">
-                <div>
-                    <p class="eyebrow">02 / Proyek</p>
-                    <h2 id="proyek-title">Proyek pilihan</h2>
-                </div>
-                <p class="stage-stub__copy">
-                    Daftar proyek pilihan, tautan demo, dan repositori sedang disusun.
-                </p>
-            </div>
-        </section>
+        <Projects />
 
         <section class="stage-stub" id="pengalaman" aria-labelledby="pengalaman-title">
             <div class="stage-stub__inner container">

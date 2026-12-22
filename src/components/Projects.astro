@@ -1,0 +1,460 @@
+---
+import { Image } from 'astro:assets';
+import { projects } from '../data/projects';
+
+const projectItems = projects.map((project) => ({
+    ...project,
+    host: new URL(project.demoUrl).host,
+}));
+---
+
+<section class="projects" id="proyek" aria-labelledby="proyek-title" data-projects>
+    <div class="projects__inner container">
+        <header class="projects__head">
+            <p class="eyebrow">02 / Proyek</p>
+            <h2 id="proyek-title">
+                Dari latihan menjadi <em>karya</em>.
+            </h2>
+            <p class="projects__lead">
+                Tiga proyek kuliah yang saya bangun untuk mengubah data dan ide menjadi antarmuka
+                yang bisa dipakai.
+            </p>
+        </header>
+
+        <div class="projects__layout">
+            <div class="projects__preview" aria-hidden="true">
+                <div class="projects__preview-frame">
+                    <div class="projects__preview-head">
+                        <span>
+                            Pratinjau / <span data-project-preview-index>01</span>
+                        </span>
+                        <span>Demo langsung</span>
+                    </div>
+                    <div class="projects__preview-media">
+                        {projectItems.map((project, index) => (
+                            <div
+                                class="projects__preview-slide"
+                                data-project-preview={project.id}
+                                data-active={index === 0 ? 'true' : undefined}
+                            >
+                                <Image
+                                    src={project.image}
+                                    alt=""
+                                    widths={[480, 720, 960]}
+                                    sizes="(max-width: 899px) 0px, 30rem"
+                                    format="webp"
+                                    quality={82}
+                                    loading="lazy"
+                                />
+                            </div>
+                        ))}
+                    </div>
+                    <div class="projects__preview-foot">
+                        <span data-project-preview-title>{projectItems[0].title}</span>
+                        <span data-project-preview-host>{projectItems[0].host}</span>
+                    </div>
+                </div>
+            </div>
+
+            <ol class="projects__list">
+                {projectItems.map((project, index) => (
+                    <li
+                        class="project"
+                        data-project={project.id}
+                        data-project-index={project.index}
+                        data-project-title={project.title}
+                        data-project-host={project.host}
+                        data-active={index === 0 ? 'true' : undefined}
+                    >
+                        <div class="project__mobile-media">
+                            <Image
+                                src={project.image}
+                                alt={project.imageAlt}
+                                widths={[480, 720, 960]}
+                                sizes="92vw"
+                                format="webp"
+                                quality={82}
+                                loading="lazy"
+                            />
+                        </div>
+
+                        <div class="project__meta">
+                            <span class="project__index">{project.index}</span>
+                            <span class="project__type">Proyek Kuliah</span>
+                        </div>
+
+                        <div class="project__main">
+                            <h3 class="project__title">{project.title}</h3>
+                            <p class="project__copy">{project.description}</p>
+                            <ul class="project__tags" aria-label={`Teknologi ${project.title}`}>
+                                {project.tags.map((tag) => (
+                                    <li class="project__tag">{tag}</li>
+                                ))}
+                            </ul>
+                            <a
+                                class="project__link"
+                                href={project.demoUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Lihat demo <span aria-hidden="true">↗</span>
+                                <span class="visually-hidden">
+                                    {project.title} (membuka tab baru)
+                                </span>
+                            </a>
+                        </div>
+                    </li>
+                ))}
+            </ol>
+        </div>
+    </div>
+</section>
+
+<style>
+    .projects {
+        border-bottom: 1px solid var(--color-line);
+    }
+
+    .projects__inner {
+        padding-block: var(--section-space);
+    }
+
+    .projects__head {
+        display: grid;
+        gap: var(--space-3);
+        max-width: 48rem;
+        margin-bottom: var(--space-10);
+    }
+
+    .projects__head h2 {
+        max-width: 18ch;
+    }
+
+    .projects__head h2 em {
+        color: var(--color-accent);
+        font-style: italic;
+    }
+
+    .projects__lead {
+        max-width: 56ch;
+        color: var(--color-ink-muted);
+        font-size: var(--text-lg);
+        line-height: var(--leading-normal);
+    }
+
+    .projects__layout {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(2rem, 5vw, 4.5rem);
+        align-items: start;
+    }
+
+    .projects__preview {
+        position: sticky;
+        top: 6rem;
+    }
+
+    .projects__preview-frame {
+        overflow: hidden;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-md);
+        background-color: var(--color-surface);
+        box-shadow: var(--shadow-soft);
+    }
+
+    .projects__preview-head,
+    .projects__preview-foot {
+        display: flex;
+        gap: var(--space-4);
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.8rem 1rem;
+        color: var(--color-ink-muted);
+        font-family: var(--font-mono);
+        font-size: 0.625rem;
+        letter-spacing: var(--tracking-wide);
+        line-height: 1.4;
+        text-transform: uppercase;
+    }
+
+    .projects__preview-head {
+        border-bottom: 1px solid var(--color-line);
+    }
+
+    .projects__preview-foot {
+        border-top: 1px solid var(--color-line);
+    }
+
+    .projects__preview-foot span:first-child {
+        color: var(--color-ink);
+        font-weight: 500;
+    }
+
+    .projects__preview-media {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        background-color: var(--color-surface-strong);
+    }
+
+    .projects__preview-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+            opacity var(--duration-base) var(--ease-out),
+            visibility 0s linear var(--duration-base);
+    }
+
+    .projects__preview-slide[data-active] {
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0s;
+    }
+
+    .projects__preview-slide :global(img) {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+    }
+
+    .projects__list {
+        border-top: 1px solid var(--color-line);
+        list-style: none;
+    }
+
+    .project {
+        position: relative;
+        display: grid;
+        grid-template-columns: 5.5rem minmax(0, 1fr);
+        gap: var(--space-5);
+        align-items: start;
+        padding: var(--space-6) 0 var(--space-6) var(--space-4);
+        border-bottom: 1px solid var(--color-line);
+        transition: background-color var(--duration-base) var(--ease-out);
+    }
+
+    .project::before {
+        position: absolute;
+        top: var(--space-6);
+        bottom: var(--space-6);
+        left: 0;
+        width: 2px;
+        background-color: var(--color-accent);
+        content: '';
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: transform var(--duration-base) var(--ease-out);
+    }
+
+    .project[data-active]::before {
+        transform: scaleY(1);
+    }
+
+    .project[data-active] {
+        background-color: color-mix(in srgb, var(--color-accent-soft) 34%, transparent);
+    }
+
+    .project__mobile-media {
+        display: none;
+    }
+
+    .project__meta {
+        display: grid;
+        gap: var(--space-1);
+        align-content: start;
+        padding-top: 0.2rem;
+    }
+
+    .project__index {
+        color: var(--color-warm);
+        font-family: var(--font-display);
+        font-size: 2.25rem;
+        line-height: 0.9;
+    }
+
+    .project__type {
+        color: var(--color-ink-muted);
+        font-family: var(--font-mono);
+        font-size: 0.5625rem;
+        letter-spacing: var(--tracking-wide);
+        line-height: 1.3;
+        text-transform: uppercase;
+    }
+
+    .project__title {
+        font-size: var(--text-2xl);
+        line-height: var(--leading-tight);
+        transition: color var(--duration-fast) var(--ease-out);
+    }
+
+    .project[data-active] .project__title {
+        color: var(--color-accent);
+    }
+
+    .project__copy {
+        max-width: 46ch;
+        margin-top: var(--space-2);
+        color: var(--color-ink-muted);
+        line-height: var(--leading-normal);
+    }
+
+    .project__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        margin-top: var(--space-4);
+        list-style: none;
+    }
+
+    .project__tag {
+        display: inline-flex;
+        align-items: center;
+        min-height: 1.75rem;
+        padding: var(--space-1) var(--space-3);
+        border: 1px solid var(--color-line-strong);
+        border-radius: var(--radius-full);
+        color: var(--color-ink-muted);
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        line-height: 1.2;
+    }
+
+    .project__link {
+        display: inline-flex;
+        gap: 0.45rem;
+        align-items: center;
+        min-height: 2.5rem;
+        margin-top: var(--space-2);
+        padding-block: var(--space-2);
+        border-bottom: 1px solid currentColor;
+        color: var(--color-accent);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        line-height: 1.2;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition: color var(--duration-fast) var(--ease-out);
+    }
+
+    .project__link:hover {
+        color: var(--color-accent-hover);
+    }
+
+    .project__link span[aria-hidden='true'] {
+        transition: transform var(--duration-base) var(--ease-out);
+    }
+
+    .project__link:hover span[aria-hidden='true'] {
+        transform: translate(2px, -2px);
+    }
+
+    @media (max-width: 899px) {
+        .projects__layout {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .projects__preview {
+            display: none;
+        }
+
+        .project {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+            padding: var(--space-6) 0;
+            background-color: transparent;
+        }
+
+        .project::before {
+            display: none;
+        }
+
+        .project[data-active] {
+            background-color: transparent;
+        }
+
+        .project__mobile-media {
+            display: block;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            border: 1px solid var(--color-line);
+            border-radius: var(--radius-md);
+            background-color: var(--color-surface-strong);
+        }
+
+        .project__mobile-media :global(img) {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .project__meta {
+            display: flex;
+            gap: var(--space-3);
+            align-items: baseline;
+            padding-top: 0;
+        }
+
+        .project__index {
+            font-size: 1.75rem;
+        }
+
+        .project[data-active] .project__title {
+            color: var(--color-ink);
+        }
+    }
+</style>
+
+<script>
+    const section = document.querySelector<HTMLElement>('[data-projects]');
+
+    if (section) {
+        const items = Array.from(section.querySelectorAll<HTMLElement>('[data-project]'));
+        const slides = Array.from(section.querySelectorAll<HTMLElement>('[data-project-preview]'));
+        const previewIndex = section.querySelector<HTMLElement>('[data-project-preview-index]');
+        const previewTitle = section.querySelector<HTMLElement>('[data-project-preview-title]');
+        const previewHost = section.querySelector<HTMLElement>('[data-project-preview-host]');
+        const desktopQuery = window.matchMedia('(min-width: 900px)');
+        let activeId = items[0]?.dataset.project ?? '';
+
+        const activate = (id: string) => {
+            if (!id || id === activeId) return;
+
+            activeId = id;
+            let activeItem: HTMLElement | undefined;
+
+            items.forEach((item) => {
+                const isActive = item.dataset.project === id;
+                item.toggleAttribute('data-active', isActive);
+                if (isActive) activeItem = item;
+            });
+
+            slides.forEach((slide) => {
+                slide.toggleAttribute('data-active', slide.dataset.projectPreview === id);
+            });
+
+            if (!activeItem) return;
+
+            if (previewIndex) previewIndex.textContent = activeItem.dataset.projectIndex ?? '';
+            if (previewTitle) previewTitle.textContent = activeItem.dataset.projectTitle ?? '';
+            if (previewHost) previewHost.textContent = activeItem.dataset.projectHost ?? '';
+        };
+
+        items.forEach((item) => {
+            const id = item.dataset.project;
+            if (!id) return;
+
+            item.addEventListener('pointerenter', () => {
+                if (desktopQuery.matches) activate(id);
+            });
+
+            item.addEventListener('focusin', () => activate(id));
+        });
+    }
+</script>
