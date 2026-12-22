@@ -97,7 +97,7 @@ const projectItems = projects.map((project) => ({
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
-                                Lihat demo <span aria-hidden="true">↗</span>
+                                Lihat demo
                                 <span class="visually-hidden">
                                     {project.title} (membuka tab baru)
                                 </span>
@@ -343,14 +343,6 @@ const projectItems = projects.map((project) => ({
 
     .project__link:hover {
         color: var(--color-accent-hover);
-    }
-
-    .project__link span[aria-hidden='true'] {
-        transition: transform var(--duration-base) var(--ease-out);
-    }
-
-    .project__link:hover span[aria-hidden='true'] {
-        transform: translate(2px, -2px);
     }
 
     @media (max-width: 899px) {
