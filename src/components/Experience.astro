@@ -1,0 +1,179 @@
+---
+import { experiences } from '../data/experience';
+
+const experience = experiences[0];
+---
+
+{experience && (
+    <section class="experience" id="pengalaman" aria-labelledby="pengalaman-title">
+        <div class="experience__inner container">
+            <header class="experience__head">
+                <p class="eyebrow">03 / Pengalaman</p>
+                <h2 id="pengalaman-title">
+                    Belajar lewat <em>tanggung jawab</em>.
+                </h2>
+                <p class="experience__lead">
+                    Catatan singkat keterlibatan saya di organisasi mahasiswa.
+                </p>
+            </header>
+
+            <article class="experience__card" aria-labelledby="experience-title">
+                <div class="experience__card-head">
+                    <span>Catatan / {experience.index}</span>
+                    <span>Pengalaman organisasi</span>
+                </div>
+                <div class="experience__card-body">
+                    <div class="experience__intro">
+                        <p class="experience__label">Peran</p>
+                        <h3 class="experience__title" id="experience-title">
+                            {experience.role} <em>{experience.unit}</em>
+                        </h3>
+                    </div>
+
+                    <dl class="experience__details">
+                        <div>
+                            <dt>Organisasi</dt>
+                            <dd>{experience.organization}</dd>
+                        </div>
+                        <div>
+                            <dt>Bidang</dt>
+                            <dd>{experience.unit}</dd>
+                        </div>
+                        <div>
+                            <dt>Periode</dt>
+                            <dd>{experience.period}</dd>
+                        </div>
+                    </dl>
+                </div>
+            </article>
+        </div>
+    </section>
+)}
+
+<style>
+    .experience {
+        border-bottom: 1px solid var(--color-line);
+    }
+
+    .experience__inner {
+        padding-block: var(--section-space);
+    }
+
+    .experience__head {
+        display: grid;
+        gap: var(--space-3);
+        max-width: 48rem;
+        margin-bottom: var(--space-10);
+    }
+
+    .experience__head h2 {
+        max-width: 18ch;
+    }
+
+    .experience__head h2 em {
+        color: var(--color-accent);
+        font-style: italic;
+    }
+
+    .experience__lead {
+        max-width: 56ch;
+        color: var(--color-ink-muted);
+        font-size: var(--text-lg);
+        line-height: var(--leading-normal);
+    }
+
+    .experience__card {
+        overflow: hidden;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-md);
+        background-color: var(--color-surface);
+        box-shadow: var(--shadow-soft);
+    }
+
+    .experience__card-head {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2) var(--space-4);
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid var(--color-line);
+        color: var(--color-ink-muted);
+        font-family: var(--font-mono);
+        font-size: 0.625rem;
+        letter-spacing: var(--tracking-wide);
+        line-height: 1.4;
+        text-transform: uppercase;
+    }
+
+    .experience__card-body {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+        gap: clamp(2rem, 5vw, 4.5rem);
+        align-items: end;
+        padding: clamp(1.75rem, 4.5vw, 3.5rem);
+    }
+
+    .experience__label {
+        margin-bottom: var(--space-4);
+        color: var(--color-warm);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        font-weight: 500;
+        letter-spacing: var(--tracking-wide);
+        line-height: var(--leading-snug);
+        text-transform: uppercase;
+    }
+
+    .experience__title {
+        max-width: 13ch;
+        font-size: clamp(2.5rem, 2rem + 2.8vw, 4.25rem);
+        line-height: 0.98;
+    }
+
+    .experience__title em {
+        display: block;
+        color: var(--color-accent);
+        font-style: italic;
+    }
+
+    .experience__details {
+        margin: 0;
+        border-top: 1px solid var(--color-line);
+    }
+
+    .experience__details div {
+        display: grid;
+        gap: var(--space-1);
+        padding-block: var(--space-4);
+        border-bottom: 1px solid var(--color-line);
+    }
+
+    .experience__details dt {
+        color: var(--color-ink-muted);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        letter-spacing: var(--tracking-wide);
+        line-height: var(--leading-snug);
+        text-transform: uppercase;
+    }
+
+    .experience__details dd {
+        margin: 0;
+        font-size: var(--text-lg);
+        font-weight: 500;
+        line-height: var(--leading-snug);
+    }
+
+    @media (max-width: 720px) {
+        .experience__card-body {
+            grid-template-columns: minmax(0, 1fr);
+            align-items: start;
+            padding: var(--space-6);
+        }
+
+        .experience__title {
+            max-width: none;
+        }
+    }
+</style>

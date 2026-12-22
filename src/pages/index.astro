@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Courses from '../components/Courses.astro';
+import Experience from '../components/Experience.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Projects from '../components/Projects.astro';
+import { contacts, site } from '../data/site';
+
+const title = `${site.name} — ${site.role}`;
+const description = site.description;
+const baseURL = Astro.site ?? new URL('https://www.hirafa.web.id');
+const personSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: site.name,
+    url: new URL('/', baseURL).href,
+    jobTitle: site.role,
+    affiliation: {
+        '@type': 'CollegeOrUniversity',
+        name: site.campus,
+    },
+    sameAs: contacts.filter((contact) => contact.external).map((contact) => contact.href),
+    knowsAbout: ['Data Science', 'Python', 'SQL', 'Pengembangan Web'],
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={personSchema}>
+    <Header />
+    <main id="konten" tabindex="-1">
+        <Hero />
+        <Projects />
+        <Experience />
+        <Courses />
+    </main>
+    <Footer />
+</BaseLayout>
