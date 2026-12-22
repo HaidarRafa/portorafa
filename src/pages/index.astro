@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Courses from '../components/Courses.astro';
 import Experience from '../components/Experience.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
@@ -17,57 +18,7 @@ const description = site.description;
         <Hero />
         <Projects />
         <Experience />
-
-        <section class="stage-stub" id="mata-kuliah" aria-labelledby="mata-kuliah-title">
-            <div class="stage-stub__inner container">
-                <div>
-                    <p class="eyebrow">04 / Mata Kuliah</p>
-                    <h2 id="mata-kuliah-title">Mata Kuliah</h2>
-                </div>
-                <p class="stage-stub__copy">Daftar mata kuliah semester ini sedang diperbarui.</p>
-            </div>
-        </section>
+        <Courses />
     </main>
     <Footer />
 </BaseLayout>
-
-<style>
-    .stage-stub {
-        border-bottom: 1px solid var(--color-line);
-    }
-
-    .stage-stub:last-child {
-        border-bottom: 0;
-    }
-
-    .stage-stub__inner {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-        gap: var(--space-6) var(--space-12);
-        align-items: end;
-        padding-block: clamp(3rem, 6vw, 4.5rem);
-    }
-
-    .stage-stub__inner .eyebrow {
-        margin-bottom: var(--space-3);
-    }
-
-    .stage-stub h2 {
-        font-size: var(--text-2xl);
-    }
-
-    .stage-stub__copy {
-        max-width: 34ch;
-        color: var(--color-ink-muted);
-        font-size: var(--text-sm);
-        line-height: var(--leading-normal);
-    }
-
-    @media (max-width: 720px) {
-        .stage-stub__inner {
-            grid-template-columns: minmax(0, 1fr);
-            gap: var(--space-3);
-            align-items: start;
-        }
-    }
-</style>

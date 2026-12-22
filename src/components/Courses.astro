@@ -1,0 +1,154 @@
+---
+import { courses } from '../data/courses';
+import { site } from '../data/site';
+---
+
+<section class="courses" id="mata-kuliah" aria-labelledby="mata-kuliah-title">
+    <div class="courses__inner container">
+        <div class="courses__layout">
+            <header class="courses__head">
+                <p class="eyebrow">04 / Mata Kuliah</p>
+                <h2 id="mata-kuliah-title">
+                    Yang sedang <em>dipelajari</em>.
+                </h2>
+                <p class="courses__lead">
+                    Tujuh mata kuliah yang sedang saya tempuh semester ini, dari pengelolaan data
+                    hingga aplikasi mobile.
+                </p>
+                <p class="courses__meta">
+                    <span>Semester {site.semester}</span>
+                    <span>{courses.length} mata kuliah</span>
+                </p>
+            </header>
+
+            <ol class="courses__list" aria-label={`Mata kuliah semester ${site.semester}`}>
+                {courses.map((course, index) => (
+                    <li class="course">
+                        <span class="course__index" aria-hidden="true">
+                            {String(index + 1).padStart(2, '0')}
+                        </span>
+                        <span class="course__name">{course}</span>
+                    </li>
+                ))}
+            </ol>
+        </div>
+    </div>
+</section>
+
+<style>
+    .courses {
+        border-bottom: 1px solid var(--color-line);
+    }
+
+    .courses__inner {
+        padding-block: var(--section-space);
+    }
+
+    .courses__layout {
+        display: grid;
+        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+        gap: clamp(2rem, 5vw, 4.5rem);
+        align-items: start;
+    }
+
+    .courses__head {
+        display: grid;
+        gap: var(--space-3);
+        max-width: 30rem;
+    }
+
+    .courses__head h2 {
+        max-width: 12ch;
+    }
+
+    .courses__head h2 em {
+        color: var(--color-accent);
+        font-style: italic;
+    }
+
+    .courses__lead {
+        max-width: 38ch;
+        color: var(--color-ink-muted);
+        font-size: var(--text-lg);
+        line-height: var(--leading-normal);
+    }
+
+    .courses__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2) var(--space-4);
+        margin-top: var(--space-3);
+        padding-top: var(--space-4);
+        border-top: 1px solid var(--color-line);
+        color: var(--color-ink-muted);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        font-weight: 500;
+        letter-spacing: var(--tracking-wide);
+        line-height: var(--leading-snug);
+        text-transform: uppercase;
+    }
+
+    .courses__list {
+        border-top: 1px solid var(--color-line);
+        list-style: none;
+    }
+
+    .course {
+        display: grid;
+        grid-template-columns: 4.25rem minmax(0, 1fr);
+        gap: var(--space-4);
+        align-items: baseline;
+        padding-block: var(--space-5);
+        border-bottom: 1px solid var(--color-line);
+    }
+
+    .course__index {
+        color: var(--color-warm);
+        font-family: var(--font-display);
+        font-size: 1.75rem;
+        line-height: 1;
+    }
+
+    .course__name {
+        font-family: var(--font-display);
+        font-size: var(--text-xl);
+        letter-spacing: var(--tracking-tight);
+        line-height: var(--leading-snug);
+    }
+
+    @media (max-width: 800px) {
+        .courses__layout {
+            grid-template-columns: minmax(0, 1fr);
+            gap: var(--space-8);
+        }
+
+        .courses__head {
+            max-width: 48rem;
+        }
+
+        .courses__head h2 {
+            max-width: 18ch;
+        }
+
+        .courses__lead {
+            max-width: 56ch;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .course {
+            grid-template-columns: 2.75rem minmax(0, 1fr);
+            gap: var(--space-2);
+            padding-block: var(--space-4);
+        }
+
+        .course__index {
+            font-size: 1.5rem;
+        }
+
+        .course__name {
+            font-size: var(--text-lg);
+        }
+    }
+</style>
