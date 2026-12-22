@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Experience from '../components/Experience.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
@@ -15,18 +16,7 @@ const description = site.description;
     <main id="konten" tabindex="-1">
         <Hero />
         <Projects />
-
-        <section class="stage-stub" id="pengalaman" aria-labelledby="pengalaman-title">
-            <div class="stage-stub__inner container">
-                <div>
-                    <p class="eyebrow">03 / Pengalaman</p>
-                    <h2 id="pengalaman-title">Pengalaman</h2>
-                </div>
-                <p class="stage-stub__copy">
-                    Catatan pengalaman organisasi, kepanitiaan, dan kolaborasi sedang disusun.
-                </p>
-            </div>
-        </section>
+        <Experience />
 
         <section class="stage-stub" id="mata-kuliah" aria-labelledby="mata-kuliah-title">
             <div class="stage-stub__inner container">
