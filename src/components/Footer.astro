@@ -14,7 +14,7 @@ import { contacts, site } from '../data/site';
                 tentang web dan teknologi.
             </p>
             <a class="button button--primary site-footer__cta" href={`mailto:${site.email}`}>
-                Kirim email <span aria-hidden="true">↗</span>
+                Kirim email
             </a>
         </div>
 
@@ -31,9 +31,6 @@ import { contacts, site } from '../data/site';
                             <span class="contact-list__label">{contact.label}</span>
                             <span class="contact-list__value">
                                 {contact.value}
-                                <span class="contact-list__arrow" aria-hidden="true">
-                                    ↗
-                                </span>
                                 {contact.external && (
                                     <span class="visually-hidden">(membuka tab baru)</span>
                                 )}
@@ -48,7 +45,7 @@ import { contacts, site } from '../data/site';
     <div class="site-footer__bottom container">
         <p>© 2026 {site.name}</p>
         <a class="site-footer__top" href="#konten">
-            Kembali ke atas <span aria-hidden="true">↑</span>
+            Kembali ke atas
         </a>
     </div>
 </footer>
@@ -144,7 +141,6 @@ import { contacts, site } from '../data/site';
 
     .contact-list__value {
         display: inline-flex;
-        gap: 0.4rem;
         align-items: baseline;
         justify-content: flex-end;
         font-size: var(--text-sm);
@@ -152,15 +148,6 @@ import { contacts, site } from '../data/site';
         line-height: var(--leading-snug);
         overflow-wrap: anywhere;
         text-align: right;
-    }
-
-    .contact-list__arrow {
-        display: inline-block;
-        transition: transform var(--duration-base) var(--ease-out);
-    }
-
-    .contact-list a:hover .contact-list__arrow {
-        transform: translate(2px, -2px);
     }
 
     .site-footer__bottom {
@@ -179,7 +166,6 @@ import { contacts, site } from '../data/site';
 
     .site-footer__top {
         display: inline-flex;
-        gap: 0.4rem;
         align-items: baseline;
         color: var(--color-ink);
         font-weight: 500;
