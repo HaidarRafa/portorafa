@@ -1,20 +1,957 @@
 ---
-const title = 'Haidar Rafa Radinka — Portofolio';
-const description = 'Portofolio akademik Haidar Rafa Radinka, mahasiswa Teknik Informatika.';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Design System — Haidar Rafa Radinka';
+const description =
+    'Preview design system Editorial Data Notebook untuk portofolio Haidar Rafa Radinka.';
+
+const themes = [
+    {
+        id: 'light',
+        label: 'Light / Paper',
+        meta: 'Untuk preferensi terang',
+    },
+    {
+        id: 'dark',
+        label: 'Dark / Ink',
+        meta: 'Untuk preferensi gelap',
+    },
+];
+
+const swatches = [
+    { token: '--color-bg', name: 'Paper', light: '#f4f1e8', dark: '#101513' },
+    { token: '--color-surface', name: 'Surface', light: '#fbf9f3', dark: '#161d1a' },
+    {
+        token: '--color-surface-strong',
+        name: 'Surface kuat',
+        light: '#ece7da',
+        dark: '#1d2723',
+    },
+    { token: '--color-ink', name: 'Ink', light: '#17201d', dark: '#eef1ea' },
+    { token: '--color-ink-muted', name: 'Ink muted', light: '#59645e', dark: '#9aa69f' },
+    { token: '--color-line', name: 'Line', light: '#d6d0c2', dark: '#2a3430' },
+    { token: '--color-line-strong', name: 'Line kuat', light: '#b8b1a2', dark: '#3b4842' },
+    { token: '--color-accent', name: 'Pine', light: '#2f5d50', dark: '#8fb8a8' },
+    { token: '--color-accent-soft', name: 'Pine soft', light: '#dfe9e4', dark: '#1d2e28' },
+    { token: '--color-warm', name: 'Amber', light: '#8f5714', dark: '#d6a75a' },
+    { token: '--color-warm-soft', name: 'Amber soft', light: '#f0e2cb', dark: '#33281a' },
+    { token: '--color-on-accent', name: 'On accent', light: '#fbf9f3', dark: '#101513' },
+];
+
+const typeScale = [
+    { token: '--text-display', name: 'Display', meta: 'clamp(3rem → 6rem)' },
+    { token: '--text-3xl', name: 'Heading 2', meta: 'clamp(2.25rem → 3.5rem)' },
+    { token: '--text-2xl', name: 'Heading 3', meta: 'clamp(1.75rem → 2.5rem)' },
+    { token: '--text-xl', name: 'Heading 4', meta: 'clamp(1.375rem → 1.75rem)' },
+    { token: '--text-lg', name: 'Body besar', meta: '1.125rem' },
+    { token: '--text-base', name: 'Body', meta: '1rem' },
+    { token: '--text-sm', name: 'Body kecil', meta: '0.875rem' },
+    { token: '--text-xs', name: 'Label', meta: '0.75rem' },
+];
+
+const spacingScale = [
+    { token: '--space-1', name: 'space-1', value: '4px' },
+    { token: '--space-2', name: 'space-2', value: '8px' },
+    { token: '--space-3', name: 'space-3', value: '12px' },
+    { token: '--space-4', name: 'space-4', value: '16px' },
+    { token: '--space-6', name: 'space-6', value: '24px' },
+    { token: '--space-8', name: 'space-8', value: '32px' },
+    { token: '--space-12', name: 'space-12', value: '48px' },
+    { token: '--space-16', name: 'space-16', value: '64px' },
+];
+
+const radii = [
+    { token: '--radius-xs', name: 'XS / 2px' },
+    { token: '--radius-sm', name: 'SM / 6px' },
+    { token: '--radius-md', name: 'MD / 10px' },
+    { token: '--radius-full', name: 'Full / pill' },
+];
 ---
 
-<!doctype html>
-<html lang="id">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="description" content={description} />
-        <title>{title}</title>
-    </head>
-    <body>
-        <main>
-            <h1>Haidar Rafa Radinka</h1>
-            <p>Fondasi proyek Astro siap. Tahap design system menyusul.</p>
-        </main>
-    </body>
-</html>
+<BaseLayout title={title} description={description}>
+    <main id="konten" class="preview" tabindex="-1">
+        <header class="preview__intro container">
+            <p class="eyebrow">Tahap 02 · Design System</p>
+            <h1 class="preview__title">
+                Editorial <em>Data</em> Notebook
+            </h1>
+            <div class="preview__intro-copy">
+                <p class="lead">
+                    Fondasi visual untuk portofolio yang tenang, editorial, dan terasa seperti
+                    catatan kerja: tipografi kuat, grid rapi, serta aksen yang dipakai seperlunya.
+                </p>
+                <p class="preview__note">
+                    Halaman ini sementara. Tahap 03 menggantinya dengan header dan hero asli.
+                </p>
+            </div>
+            <dl class="spec-strip">
+                <div>
+                    <dt>Display</dt>
+                    <dd>Instrument Serif</dd>
+                </div>
+                <div>
+                    <dt>Body</dt>
+                    <dd>DM Sans</dd>
+                </div>
+                <div>
+                    <dt>Mono</dt>
+                    <dd>IBM Plex Mono</dd>
+                </div>
+                <div>
+                    <dt>Container</dt>
+                    <dd>70rem · 12 kolom</dd>
+                </div>
+            </dl>
+        </header>
+
+        <section class="preview__section container" aria-labelledby="warna-title">
+            <div class="section-head">
+                <p class="eyebrow">01 / Warna</p>
+                <h2 id="warna-title">
+                    Dua tema, satu <em>karakter</em>.
+                </h2>
+                <p class="section-head__copy">
+                    Pine menjadi warna utama untuk tautan, fokus, dan aksi. Amber hanya muncul
+                    sebagai penanda kecil: nomor, label, dan detail editorial.
+                </p>
+            </div>
+
+            <div class="theme-grid">
+                {themes.map((theme) => (
+                    <article class="theme-panel" data-theme={theme.id}>
+                        <div class="theme-panel__head">
+                            <div>
+                                <p class="theme-panel__label">{theme.label}</p>
+                                <p class="theme-panel__meta">{theme.meta}</p>
+                            </div>
+                            <div class="theme-panel__sample" aria-hidden="true">
+                                <span class="sample-chip">Aa</span>
+                                <span class="sample-pill">Tombol</span>
+                            </div>
+                        </div>
+
+                        <div class="swatch-grid">
+                            {swatches.map((swatch) => (
+                                <div class="swatch">
+                                    <span
+                                        class="swatch__color"
+                                        style={`background-color: var(${swatch.token});`}
+                                    />
+                                    <span class="swatch__name">{swatch.name}</span>
+                                    <span class="swatch__meta">
+                                        <code>{swatch.token}</code>
+                                        <span>
+                                            {theme.id === 'light' ? swatch.light : swatch.dark}
+                                        </span>
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </section>
+
+        <section class="preview__section container" aria-labelledby="tipografi-title">
+            <div class="section-head">
+                <p class="eyebrow">02 / Tipografi</p>
+                <h2 id="tipografi-title">
+                    Serif untuk <em>suara</em>, sans untuk <em>isi</em>.
+                </h2>
+                <p class="section-head__copy">
+                    Instrument Serif memberi karakter editorial pada judul. DM Sans menjaga paragraf
+                    tetap netral, sementara IBM Plex Mono menandai data dan metadata.
+                </p>
+            </div>
+
+            <div class="type-grid">
+                <article class="type-card type-card--display">
+                    <p class="type-card__label">Instrument Serif · 400 · Display</p>
+                    <p class="type-card__display">
+                        Data yang rapi, <em>cerita</em> yang jelas.
+                    </p>
+                    <p class="type-card__caption">H1 / clamp 3rem → 6rem / line-height 0.95</p>
+                </article>
+
+                <article class="type-card">
+                    <p class="type-card__label">DM Sans · 100–900 · Body</p>
+                    <p class="type-card__body">
+                        Saya mengolah data dengan Python dan SQL, lalu membangun antarmuka web yang
+                        membuat temuan lebih mudah dibaca dan dipahami.
+                    </p>
+                    <p class="type-card__caption">Body / 1rem / line-height 1.65</p>
+                </article>
+
+                <article class="type-card">
+                    <p class="type-card__label">IBM Plex Mono · 400–500 · Label</p>
+                    <p class="type-card__mono">PROYEK 01 · 2026 · TYPESCRIPT</p>
+                    <p class="type-card__mono type-card__mono--muted">catatan / data / metadata</p>
+                    <p class="type-card__caption">Label / 0.75rem / tracking 0.08em</p>
+                </article>
+            </div>
+
+            <div class="scale-list" aria-label="Skala tipografi">
+                {typeScale.map((item) => (
+                    <div class="scale-row">
+                        <div class="scale-row__meta">
+                            <span class="scale-row__name">{item.name}</span>
+                            <code>{item.token}</code>
+                            <span>{item.meta}</span>
+                        </div>
+                        <span class="scale-row__sample" style={`font-size: var(${item.token});`}>
+                            Haidar Rafa Radinka
+                        </span>
+                    </div>
+                ))}
+            </div>
+        </section>
+
+        <section class="preview__section container" aria-labelledby="ruang-title">
+            <div class="section-head">
+                <p class="eyebrow">03 / Ruang &amp; Bentuk</p>
+                <h2 id="ruang-title">
+                    Ritme <em>8pt</em>, sudut seperlunya.
+                </h2>
+                <p class="section-head__copy">
+                    Skala spacing memakai langkah 4px untuk detail dan kelipatan 8px untuk ritme
+                    utama. Radius kecil menjaga kesan rapi; pill hanya untuk label dan tombol.
+                </p>
+            </div>
+
+            <div class="metrics-grid">
+                <article class="panel">
+                    <p class="panel__title">Skala spacing</p>
+                    <div class="spacing-list">
+                        {spacingScale.map((item) => (
+                            <div class="spacing-row">
+                                <span>{item.name}</span>
+                                <span class="spacing-bar-wrap">
+                                    <span
+                                        class="spacing-bar"
+                                        style={`width: var(${item.token});`}
+                                    />
+                                </span>
+                                <span class="spacing-row__value">{item.value}</span>
+                            </div>
+                        ))}
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <p class="panel__title">Radius</p>
+                    <div class="radius-grid">
+                        {radii.map((item) => (
+                            <div class="radius-tile">
+                                <span
+                                    class="radius-tile__shape"
+                                    style={`border-radius: var(${item.token});`}
+                                />
+                                <span>{item.name}</span>
+                            </div>
+                        ))}
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="preview__section container" aria-labelledby="komponen-title">
+            <div class="section-head">
+                <p class="eyebrow">04 / Contoh Permukaan</p>
+                <h2 id="komponen-title">
+                    Token dipakai, bukan <em>dipajang</em>.
+                </h2>
+                <p class="section-head__copy">
+                    Contoh kartu, label, dan tombol di bawah mengikuti tema aktif. Perhatikan
+                    bagaimana permukaan, garis, dan aksen bekerja bersama.
+                </p>
+            </div>
+
+            <div class="component-grid">
+                <article class="sample-card">
+                    <div class="sample-card__cover" aria-hidden="true">
+                        <span>01</span>
+                        <span class="sample-card__cover-line"></span>
+                        <span>DATA / WEB</span>
+                    </div>
+                    <div class="sample-card__body">
+                        <p class="eyebrow">Proyek 01 · Proyek Kuliah</p>
+                        <h3>Hirafa Library</h3>
+                        <p class="sample-card__copy">
+                            Perpustakaan digital untuk menjelajahi koleksi, menyimpan catatan, dan
+                            mengelola bacaan dari Open Library.
+                        </p>
+                        <div class="tag-row" aria-label="Teknologi yang dipakai">
+                            <span class="tag">React</span>
+                            <span class="tag">Open Library</span>
+                            <span class="tag">Vite</span>
+                        </div>
+                        <div class="action-row">
+                            <a class="button button--primary" href="#warna">
+                                Lihat demo <span aria-hidden="true">↗</span>
+                            </a>
+                            <a class="button button--ghost" href="#tipografi">
+                                Repo
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <aside class="panel sample-controls" aria-label="Contoh kontrol antarmuka">
+                    <p class="panel__title">Kontrol dasar</p>
+                    <div class="action-row">
+                        <a class="button button--primary" href="#ruang">
+                            Tombol utama <span aria-hidden="true">→</span>
+                        </a>
+                        <a class="button button--ghost" href="#komponen-title">
+                            Sekunder
+                        </a>
+                    </div>
+                    <p class="sample-controls__text">
+                        Tautan teks memakai <a href="#ruang">garis bawah tipis</a> dengan warna
+                        pine. Fokus keyboard memakai outline yang jelas.
+                    </p>
+                    <div class="tag-row" aria-label="Contoh label">
+                        <span class="tag">Python</span>
+                        <span class="tag">SQL</span>
+                        <span class="tag">TypeScript</span>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <footer class="preview__footer container">
+            <p class="eyebrow">Tahap 02 / Selesai</p>
+            <p>
+                Preview ini akan diganti header, hero, dan konten asli pada Tahap 03. Token dan
+                layout dasar tetap dipakai.
+            </p>
+        </footer>
+    </main>
+</BaseLayout>
+
+<style>
+    .preview {
+        overflow-x: clip;
+    }
+
+    .preview em {
+        color: var(--color-accent);
+        font-style: italic;
+    }
+
+    .preview__intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: var(--space-6) var(--space-10);
+        align-items: end;
+        padding-block: clamp(3.5rem, 8vw, 7rem) var(--section-space);
+    }
+
+    .preview__intro > .eyebrow {
+        grid-column: 1 / -1;
+    }
+
+    .preview__title {
+        max-width: 11ch;
+        margin: 0;
+    }
+
+    .preview__intro-copy {
+        display: grid;
+        gap: var(--space-5);
+        padding-bottom: var(--space-2);
+    }
+
+    .preview__intro-copy .lead {
+        font-size: var(--text-xl);
+        line-height: var(--leading-snug);
+    }
+
+    .preview__note {
+        max-width: 34rem;
+        color: var(--color-warm);
+        font-family: var(--font-mono);
+        font-size: var(--text-sm);
+        line-height: var(--leading-normal);
+    }
+
+    .spec-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-column: 1 / -1;
+        margin: var(--space-8) 0 0;
+        border-top: 1px solid var(--color-line);
+        border-bottom: 1px solid var(--color-line);
+    }
+
+    .spec-strip div {
+        display: grid;
+        gap: var(--space-1);
+        padding: var(--space-4) var(--space-4) var(--space-4) 0;
+    }
+
+    .spec-strip div + div {
+        padding-left: var(--space-4);
+        border-left: 1px solid var(--color-line);
+    }
+
+    .spec-strip dt {
+        color: var(--color-ink-muted);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        letter-spacing: var(--tracking-wide);
+        text-transform: uppercase;
+    }
+
+    .spec-strip dd {
+        margin: 0;
+        font-weight: 500;
+    }
+
+    .preview__section {
+        padding-block: var(--section-space);
+        border-top: 1px solid var(--color-line);
+    }
+
+    .section-head {
+        display: grid;
+        gap: var(--space-3);
+        max-width: 48rem;
+        margin-bottom: var(--space-10);
+    }
+
+    .section-head h2 {
+        max-width: 18ch;
+    }
+
+    .section-head__copy {
+        max-width: 60ch;
+        color: var(--color-ink-muted);
+        font-size: var(--text-lg);
+    }
+
+    .theme-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-5);
+        align-items: stretch;
+    }
+
+    .theme-panel {
+        display: grid;
+        gap: var(--space-6);
+        align-content: start;
+        padding: var(--space-5);
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-md);
+        background-color: var(--color-bg);
+        color: var(--color-ink);
+        box-shadow: var(--shadow-soft);
+    }
+
+    .theme-panel__head {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-4);
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: var(--space-5);
+        border-bottom: 1px solid var(--color-line);
+    }
+
+    .theme-panel__label {
+        font-family: var(--font-display);
+        font-size: var(--text-xl);
+        line-height: var(--leading-tight);
+    }
+
+    .theme-panel__meta {
+        margin-top: var(--space-1);
+        color: var(--color-ink-muted);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+    }
+
+    .theme-panel__sample {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        align-items: center;
+    }
+
+    .sample-chip,
+    .sample-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2rem;
+        padding: var(--space-1) var(--space-3);
+        border-radius: var(--radius-full);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        font-weight: 500;
+        line-height: 1;
+    }
+
+    .sample-chip {
+        background-color: var(--color-accent);
+        color: var(--color-on-accent);
+    }
+
+    .sample-pill {
+        border: 1px solid var(--color-line-strong);
+        color: var(--color-ink);
+    }
+
+    .swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+        gap: var(--space-4) var(--space-4);
+    }
+
+    .swatch {
+        display: grid;
+        gap: var(--space-2);
+        align-content: start;
+    }
+
+    .swatch__color {
+        display: block;
+        height: 3rem;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-sm);
+    }
+
+    .swatch__name {
+        font-size: var(--text-sm);
+        font-weight: 600;
+        line-height: var(--leading-snug);
+    }
+
+    .swatch__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-1) var(--space-2);
+        justify-content: space-between;
+        color: var(--color-ink-muted);
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        line-height: var(--leading-snug);
+    }
+
+    .swatch__meta code {
+        overflow-wrap: anywhere;
+        color: var(--color-ink);
+        font-size: inherit;
+    }
+
+    .type-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+        gap: var(--space-5);
+    }
+
+    .type-card {
+        display: grid;
+        gap: var(--space-4);
+        align-content: start;
+        padding: var(--space-6);
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-md);
+        background-color: var(--color-surface);
+    }
+
+    .type-card--display {
+        grid-row: span 2;
+        background-color: var(--color-surface-strong);
+    }
+
+    .type-card__label,
+    .type-card__caption {
+        color: var(--color-ink-muted);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        line-height: var(--leading-snug);
+    }
+
+    .type-card__label {
+        color: var(--color-warm);
+        font-weight: 500;
+        letter-spacing: var(--tracking-wide);
+        text-transform: uppercase;
+    }
+
+    .type-card__display {
+        margin-block: var(--space-6) var(--space-2);
+        font-family: var(--font-display);
+        font-size: var(--text-display);
+        letter-spacing: var(--tracking-tight);
+        line-height: var(--leading-none);
+        text-wrap: balance;
+    }
+
+    .type-card__body {
+        max-width: 38ch;
+        font-size: var(--text-lg);
+        line-height: var(--leading-normal);
+    }
+
+    .type-card__mono {
+        font-family: var(--font-mono);
+        font-size: var(--text-sm);
+        letter-spacing: 0.04em;
+        line-height: var(--leading-normal);
+    }
+
+    .type-card__mono--muted {
+        color: var(--color-ink-muted);
+    }
+
+    .scale-list {
+        margin-top: var(--space-10);
+        border-top: 1px solid var(--color-line);
+    }
+
+    .scale-row {
+        display: grid;
+        grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
+        gap: var(--space-6);
+        align-items: baseline;
+        padding-block: var(--space-5);
+        border-bottom: 1px solid var(--color-line);
+    }
+
+    .scale-row__meta {
+        display: grid;
+        gap: var(--space-1);
+        color: var(--color-ink-muted);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        line-height: var(--leading-snug);
+    }
+
+    .scale-row__meta code {
+        color: var(--color-warm);
+        font-size: inherit;
+        overflow-wrap: anywhere;
+    }
+
+    .scale-row__name {
+        color: var(--color-ink);
+        font-family: var(--font-body);
+        font-size: var(--text-sm);
+        font-weight: 600;
+    }
+
+    .scale-row__sample {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        font-family: var(--font-display);
+        letter-spacing: var(--tracking-tight);
+        line-height: var(--leading-none);
+    }
+
+    .metrics-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+        gap: var(--space-5);
+    }
+
+    .panel {
+        padding: var(--space-6);
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-md);
+        background-color: var(--color-surface);
+    }
+
+    .panel__title {
+        margin-bottom: var(--space-5);
+        color: var(--color-warm);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        font-weight: 500;
+        letter-spacing: var(--tracking-wide);
+        text-transform: uppercase;
+    }
+
+    .spacing-list {
+        display: grid;
+        gap: var(--space-4);
+    }
+
+    .spacing-row {
+        display: grid;
+        grid-template-columns: 4.5rem minmax(0, 1fr) 3rem;
+        gap: var(--space-3);
+        align-items: center;
+        color: var(--color-ink-muted);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+    }
+
+    .spacing-bar-wrap {
+        display: flex;
+        align-items: center;
+        min-width: 0;
+    }
+
+    .spacing-bar {
+        display: block;
+        max-width: 100%;
+        height: 0.5rem;
+        min-width: 0.25rem;
+        border-radius: var(--radius-full);
+        background-color: var(--color-accent);
+    }
+
+    .spacing-row__value {
+        text-align: right;
+    }
+
+    .radius-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-4);
+    }
+
+    .radius-tile {
+        display: grid;
+        gap: var(--space-3);
+        color: var(--color-ink-muted);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+    }
+
+    .radius-tile__shape {
+        display: block;
+        height: 4.5rem;
+        border: 1px solid var(--color-accent);
+        background-color: var(--color-accent-soft);
+    }
+
+    .component-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: var(--space-5);
+        align-items: start;
+    }
+
+    .sample-card {
+        overflow: hidden;
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-md);
+        background-color: var(--color-surface);
+        box-shadow: var(--shadow-card);
+    }
+
+    .sample-card__cover {
+        display: flex;
+        gap: var(--space-4);
+        align-items: center;
+        height: 8.5rem;
+        padding: var(--space-5);
+        border-bottom: 1px solid var(--color-line);
+        background-color: var(--color-surface-strong);
+        color: var(--color-accent);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        font-weight: 500;
+        letter-spacing: var(--tracking-wide);
+    }
+
+    .sample-card__cover > span:first-child {
+        font-family: var(--font-display);
+        font-size: 3.5rem;
+        font-weight: 400;
+        letter-spacing: var(--tracking-tight);
+        line-height: 1;
+    }
+
+    .sample-card__cover-line {
+        flex: 1;
+        height: 1px;
+        background-color: var(--color-line-strong);
+    }
+
+    .sample-card__body {
+        display: grid;
+        gap: var(--space-4);
+        padding: var(--space-6);
+    }
+
+    .sample-card__body h3 {
+        font-size: var(--text-2xl);
+    }
+
+    .sample-card__copy {
+        max-width: 48ch;
+        color: var(--color-ink-muted);
+    }
+
+    .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+
+    .tag {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2rem;
+        padding: var(--space-1) var(--space-3);
+        border: 1px solid var(--color-line-strong);
+        border-radius: var(--radius-full);
+        color: var(--color-ink-muted);
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        line-height: 1.2;
+    }
+
+    .action-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+        align-items: center;
+    }
+
+    .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-2);
+        min-height: 2.75rem;
+        padding: var(--space-3) var(--space-5);
+        border: 1px solid transparent;
+        border-radius: var(--radius-full);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        line-height: 1.2;
+        text-decoration: none;
+        transition:
+            background-color var(--duration-fast) var(--ease-out),
+            border-color var(--duration-fast) var(--ease-out),
+            color var(--duration-fast) var(--ease-out),
+            transform var(--duration-fast) var(--ease-out);
+    }
+
+    .button:hover {
+        transform: translateY(-1px);
+    }
+
+    .button--primary {
+        background-color: var(--color-accent);
+        color: var(--color-on-accent);
+    }
+
+    .button--primary:hover {
+        background-color: var(--color-accent-hover);
+        color: var(--color-on-accent);
+    }
+
+    .button--ghost {
+        border-color: var(--color-line-strong);
+        color: var(--color-ink);
+    }
+
+    .button--ghost:hover {
+        border-color: var(--color-accent);
+        background-color: var(--color-accent-soft);
+        color: var(--color-accent);
+    }
+
+    .sample-controls {
+        display: grid;
+        gap: var(--space-5);
+    }
+
+    .sample-controls .panel__title {
+        margin-bottom: 0;
+    }
+
+    .sample-controls__text {
+        color: var(--color-ink-muted);
+        font-size: var(--text-sm);
+    }
+
+    .preview__footer {
+        display: grid;
+        gap: var(--space-3);
+        padding-block: var(--space-10) var(--space-16);
+        border-top: 1px solid var(--color-line);
+    }
+
+    .preview__footer p:last-child {
+        max-width: 52ch;
+        color: var(--color-ink-muted);
+        font-size: var(--text-sm);
+    }
+
+    @media (max-width: 900px) {
+        .preview__intro,
+        .type-grid,
+        .metrics-grid,
+        .component-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .preview__intro > .eyebrow {
+            grid-column: auto;
+        }
+
+        .type-card--display {
+            grid-row: auto;
+        }
+
+        .spec-strip {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .spec-strip div:nth-child(3) {
+            padding-left: 0;
+            border-left: 0;
+        }
+
+        .spec-strip div:nth-child(n + 3) {
+            border-top: 1px solid var(--color-line);
+        }
+    }
+
+    @media (max-width: 720px) {
+        .theme-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .scale-row {
+            grid-template-columns: minmax(0, 1fr);
+            gap: var(--space-3);
+        }
+    }
+
+    @media (max-width: 480px) {
+        .theme-panel,
+        .type-card,
+        .panel,
+        .sample-card__body {
+            padding: var(--space-4);
+        }
+
+        .spec-strip div {
+            padding-right: var(--space-3);
+        }
+
+        .spec-strip div + div {
+            padding-left: var(--space-3);
+        }
+
+        .spec-strip div:nth-child(3) {
+            padding-left: 0;
+        }
+
+        .spacing-row {
+            grid-template-columns: 3.5rem minmax(0, 1fr) 2.5rem;
+            gap: var(--space-2);
+        }
+    }
+</style>
