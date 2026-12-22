@@ -1,0 +1,140 @@
+---
+---
+
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti tema">
+    <svg
+        class="theme-toggle__icon theme-toggle__icon--sun"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+    >
+        <circle cx="12" cy="12" r="3.5"></circle>
+        <path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"></path>
+    </svg>
+    <svg
+        class="theme-toggle__icon theme-toggle__icon--moon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+    >
+        <path d="M20.2 14.1A8.3 8.3 0 0 1 9.9 3.8 8.3 8.3 0 1 0 20.2 14.1Z"></path>
+    </svg>
+</button>
+
+<style>
+    .theme-toggle {
+        display: inline-grid;
+        flex: none;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+        border: 1px solid var(--color-line-strong);
+        border-radius: var(--radius-full);
+        background-color: var(--color-surface);
+        color: var(--color-ink);
+        transition:
+            background-color var(--duration-fast) var(--ease-out),
+            border-color var(--duration-fast) var(--ease-out),
+            color var(--duration-fast) var(--ease-out),
+            transform var(--duration-fast) var(--ease-out);
+    }
+
+    .theme-toggle:hover {
+        border-color: var(--color-accent);
+        background-color: var(--color-accent-soft);
+        color: var(--color-accent);
+        transform: translateY(-1px);
+    }
+
+    .theme-toggle:active {
+        transform: translateY(0);
+    }
+
+    .theme-toggle__icon {
+        width: 1.125rem;
+        height: 1.125rem;
+    }
+
+    .theme-toggle__icon--moon {
+        display: none;
+    }
+
+    :global(html[data-theme='dark']) .theme-toggle__icon--sun {
+        display: none;
+    }
+
+    :global(html[data-theme='dark']) .theme-toggle__icon--moon {
+        display: block;
+    }
+</style>
+
+<script>
+    const STORAGE_KEY = 'theme';
+    const root = document.documentElement;
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const toggles = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+
+    const getStoredTheme = (): 'light' | 'dark' | null => {
+        try {
+            const value = localStorage.getItem(STORAGE_KEY);
+            return value === 'light' || value === 'dark' ? value : null;
+        } catch {
+            return null;
+        }
+    };
+
+    const getSystemTheme = (): 'light' | 'dark' => (mediaQuery.matches ? 'dark' : 'light');
+
+    const getTheme = (): 'light' | 'dark' => (root.dataset.theme === 'dark' ? 'dark' : 'light');
+
+    const storeTheme = (theme: 'light' | 'dark') => {
+        try {
+            localStorage.setItem(STORAGE_KEY, theme);
+            return true;
+        } catch {
+            return false;
+        }
+    };
+
+    const syncControls = () => {
+        const nextTheme = getTheme() === 'dark' ? 'light' : 'dark';
+        const label = `Aktifkan tema ${nextTheme === 'dark' ? 'gelap' : 'terang'}`;
+
+        toggles.forEach((toggle) => {
+            toggle.setAttribute('aria-label', label);
+            toggle.setAttribute('title', label);
+        });
+    };
+
+    const applyTheme = (theme: 'light' | 'dark') => {
+        root.dataset.theme = theme;
+        syncControls();
+    };
+
+    toggles.forEach((toggle) => {
+        toggle.addEventListener('click', () => {
+            const nextTheme = getTheme() === 'dark' ? 'light' : 'dark';
+            storeTheme(nextTheme);
+            applyTheme(nextTheme);
+        });
+    });
+
+    mediaQuery.addEventListener('change', () => {
+        if (!getStoredTheme()) {
+            applyTheme(getSystemTheme());
+        }
+    });
+
+    syncControls();
+</script>

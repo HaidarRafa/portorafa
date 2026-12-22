@@ -1,0 +1,362 @@
+---
+import { Image } from 'astro:assets';
+import profile from '../assets/profile.jpg';
+import { site } from '../data/site';
+
+const facts = [
+    { label: 'Fokus', value: 'Data Science & Web' },
+    { label: 'Teknologi', value: 'Python · SQL · HTML/CSS' },
+    { label: 'Kampus', value: site.campusShort },
+    { label: 'Semester', value: String(site.semester) },
+];
+---
+
+<section class="hero" id="tentang" aria-labelledby="hero-title">
+    <div class="hero__inner container">
+        <div class="hero__content">
+            <p class="eyebrow hero__eyebrow">01 / Tentang</p>
+            <h1 class="hero__title" id="hero-title">
+                <span class="hero__name-line">Haidar Rafa</span>
+                <em class="hero__name-line">Radinka</em>
+            </h1>
+            <p class="hero__role">
+                {site.role} · Semester {site.semester}
+            </p>
+            <p class="hero__lead">
+                Saya mengolah data dengan Python dan SQL, lalu membangun antarmuka web yang membuat
+                temuan lebih mudah dibaca dan dipahami.
+            </p>
+            <div class="hero__actions">
+                <a class="button button--primary" href="#proyek">
+                    Lihat proyek <span aria-hidden="true">↓</span>
+                </a>
+                <a class="button button--ghost" href={`mailto:${site.email}`}>
+                    Email <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="hero__figure">
+            <div class="hero__portrait-wrap">
+                <div class="hero__portrait">
+                    <div class="hero__portrait-head">
+                        <span>Indeks / 01</span>
+                        <span>2026</span>
+                    </div>
+                    <div class="hero__portrait-media">
+                        <Image
+                            src={profile}
+                            alt="Foto profil Haidar Rafa Radinka"
+                            widths={[320, 433]}
+                            sizes="(max-width: 900px) 85vw, 24rem"
+                            format="webp"
+                            quality={84}
+                            loading="eager"
+                            fetchpriority="high"
+                        />
+                    </div>
+                    <div class="hero__portrait-foot">
+                        <span>{site.name}</span>
+                        <span>{site.campusShort}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero__facts container">
+        <dl class="hero__meta">
+            {facts.map((fact) => (
+                <div>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                </div>
+            ))}
+        </dl>
+    </div>
+</section>
+
+<style>
+    .hero {
+        overflow: clip;
+        border-bottom: 1px solid var(--color-line);
+        background: radial-gradient(
+            56rem 38rem at 84% 12%,
+            var(--color-accent-soft),
+            transparent 68%
+        );
+    }
+
+    .hero__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+        gap: clamp(2rem, 6vw, 5.5rem);
+        align-items: center;
+        padding-block: clamp(3.5rem, 7vw, 6.5rem) clamp(3.5rem, 6vw, 5.5rem);
+    }
+
+    .hero__content {
+        display: grid;
+        justify-items: start;
+    }
+
+    .hero__eyebrow {
+        margin-bottom: var(--space-5);
+        animation: hero-rise 700ms var(--ease-out) both;
+    }
+
+    .hero__title {
+        max-width: 10ch;
+        margin: 0;
+        font-size: var(--text-display);
+        line-height: 0.92;
+        animation: hero-rise 800ms 60ms var(--ease-out) both;
+    }
+
+    .hero__name-line {
+        display: block;
+    }
+
+    .hero__title em {
+        padding-left: 0.03em;
+        color: var(--color-accent);
+        font-style: italic;
+    }
+
+    .hero__role {
+        display: inline-flex;
+        gap: 0.65rem;
+        align-items: center;
+        margin-top: var(--space-6);
+        color: var(--color-accent);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        font-weight: 500;
+        letter-spacing: var(--tracking-wide);
+        line-height: var(--leading-snug);
+        text-transform: uppercase;
+        animation: hero-rise 700ms 140ms var(--ease-out) both;
+    }
+
+    .hero__role::before {
+        width: 1.75rem;
+        height: 1px;
+        background-color: currentColor;
+        content: '';
+    }
+
+    .hero__lead {
+        max-width: 36rem;
+        margin-top: var(--space-5);
+        color: var(--color-ink-muted);
+        font-size: var(--text-lg);
+        line-height: var(--leading-normal);
+        animation: hero-rise 700ms 200ms var(--ease-out) both;
+    }
+
+    .hero__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+        align-items: center;
+        margin-top: var(--space-8);
+        animation: hero-rise 700ms 260ms var(--ease-out) both;
+    }
+
+    .hero__figure {
+        display: flex;
+        justify-content: flex-end;
+        min-width: 0;
+        animation: hero-enter 900ms 120ms var(--ease-out) both;
+    }
+
+    .hero__portrait-wrap {
+        position: relative;
+        width: min(100%, 24rem);
+    }
+
+    .hero__portrait-wrap::before {
+        position: absolute;
+        inset: 0.9rem -0.9rem -0.9rem 0.9rem;
+        border: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+        border-radius: var(--radius-md);
+        content: '';
+        pointer-events: none;
+    }
+
+    .hero__portrait {
+        --paper: #f4f1e8;
+        --paper-ink: #17201d;
+        --paper-muted: #59645e;
+        --paper-line: #d6d0c2;
+
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+        border: 1px solid var(--paper-line);
+        border-radius: var(--radius-md);
+        background-color: var(--paper);
+        box-shadow: var(--shadow-card);
+        color: var(--paper-ink);
+        isolation: isolate;
+    }
+
+    .hero__portrait-head,
+    .hero__portrait-foot {
+        display: flex;
+        gap: var(--space-4);
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.8rem 1rem;
+        color: var(--paper-muted);
+        font-family: var(--font-mono);
+        font-size: 0.625rem;
+        letter-spacing: var(--tracking-wide);
+        line-height: 1.4;
+        text-transform: uppercase;
+    }
+
+    .hero__portrait-head {
+        border-bottom: 1px solid var(--paper-line);
+    }
+
+    .hero__portrait-foot {
+        border-top: 1px solid var(--paper-line);
+    }
+
+    .hero__portrait-foot span:first-child {
+        color: var(--paper-ink);
+        font-weight: 500;
+    }
+
+    .hero__portrait-media {
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        background-color: var(--paper);
+    }
+
+    .hero__portrait-media :global(img) {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 18%;
+        mix-blend-mode: multiply;
+        filter: saturate(0.88) contrast(1.02);
+    }
+
+    .hero__facts {
+        border-top: 1px solid var(--color-line);
+    }
+
+    .hero__meta {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin: 0;
+    }
+
+    .hero__meta div {
+        display: grid;
+        gap: var(--space-1);
+        padding: var(--space-5) var(--space-4) var(--space-5) 0;
+    }
+
+    .hero__meta div + div {
+        padding-left: var(--space-4);
+        border-left: 1px solid var(--color-line);
+    }
+
+    .hero__meta dt {
+        color: var(--color-ink-muted);
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        letter-spacing: var(--tracking-wide);
+        text-transform: uppercase;
+    }
+
+    .hero__meta dd {
+        margin: 0;
+        font-size: var(--text-sm);
+        font-weight: 500;
+        line-height: var(--leading-snug);
+    }
+
+    @keyframes hero-rise {
+        from {
+            opacity: 0;
+            transform: translateY(1rem);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes hero-enter {
+        from {
+            opacity: 0;
+            transform: translateY(1.25rem) rotate(1deg);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) rotate(0);
+        }
+    }
+
+    @media (max-width: 900px) {
+        .hero__inner {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .hero__figure {
+            justify-content: center;
+        }
+
+        .hero__portrait-wrap {
+            width: min(100%, 22rem);
+        }
+    }
+
+    @media (max-width: 900px) and (min-width: 641px) {
+        .hero__meta {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .hero__meta div:nth-child(3) {
+            padding-left: 0;
+            border-left: 0;
+        }
+
+        .hero__meta div:nth-child(n + 3) {
+            border-top: 1px solid var(--color-line);
+        }
+    }
+
+    @media (max-width: 640px) {
+        .hero__meta {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .hero__meta div,
+        .hero__meta div + div {
+            padding: var(--space-4) 0;
+            border-left: 0;
+        }
+
+        .hero__meta div + div {
+            border-top: 1px solid var(--color-line);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hero__eyebrow,
+        .hero__title,
+        .hero__role,
+        .hero__lead,
+        .hero__actions,
+        .hero__figure {
+            animation: none;
+        }
+    }
+</style>

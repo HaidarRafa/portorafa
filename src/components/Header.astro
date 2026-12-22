@@ -1,0 +1,364 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { navItems, site } from '../data/site';
+---
+
+<header class="site-header" data-site-header>
+    <div class="site-header__inner container">
+        <a class="brand" href="#konten">
+            <span class="brand__mark" aria-hidden="true">
+                {site.initials}
+            </span>
+            <span class="brand__text">
+                <span class="brand__name">{site.shortName}</span>
+                <span class="brand__meta">Catatan kerja · 2026</span>
+            </span>
+        </a>
+
+        <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+            <ul class="site-nav__list">
+                {navItems.map((item) => (
+                    <li>
+                        <a class="site-nav__link" href={item.href}>
+                            <span class="site-nav__index" aria-hidden="true">
+                                {item.index}
+                            </span>
+                            {item.label}
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </nav>
+
+        <div class="site-header__actions">
+            <ThemeToggle />
+            <button
+                class="nav-toggle"
+                type="button"
+                data-nav-toggle
+                aria-expanded="false"
+                aria-controls="site-nav"
+                aria-label="Buka menu navigasi"
+            >
+                <span class="nav-toggle__bars" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                </span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<style>
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: var(--z-sticky);
+        border-bottom: 1px solid var(--color-line);
+        background-color: var(--color-bg);
+        background-color: color-mix(in srgb, var(--color-bg) 88%, transparent);
+        -webkit-backdrop-filter: blur(18px) saturate(140%);
+        backdrop-filter: blur(18px) saturate(140%);
+    }
+
+    .site-header__inner {
+        display: flex;
+        gap: var(--space-6);
+        align-items: center;
+        min-height: 4.5rem;
+    }
+
+    .brand {
+        display: inline-flex;
+        flex: none;
+        gap: 0.7rem;
+        align-items: center;
+        color: var(--color-ink);
+        text-decoration: none;
+    }
+
+    .brand:hover {
+        color: var(--color-ink);
+    }
+
+    .brand__mark {
+        display: grid;
+        place-items: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: var(--radius-sm);
+        background-color: var(--color-accent);
+        box-shadow: 0 0.35rem 0.9rem -0.45rem
+            color-mix(in srgb, var(--color-accent) 70%, transparent);
+        color: var(--color-on-accent);
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        letter-spacing: -0.02em;
+        line-height: 1;
+    }
+
+    .brand__text {
+        display: grid;
+        gap: 0.1rem;
+    }
+
+    .brand__name {
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    .brand__meta {
+        color: var(--color-ink-muted);
+        font-family: var(--font-mono);
+        font-size: 0.625rem;
+        letter-spacing: var(--tracking-wide);
+        line-height: 1.3;
+        text-transform: uppercase;
+    }
+
+    .site-nav {
+        margin-inline-start: auto;
+    }
+
+    .site-nav__list {
+        display: flex;
+        gap: clamp(1rem, 2vw, 1.75rem);
+        align-items: center;
+        list-style: none;
+    }
+
+    .site-nav__link {
+        position: relative;
+        display: inline-flex;
+        gap: 0.35rem;
+        align-items: baseline;
+        padding-block: 0.35rem;
+        color: var(--color-ink-muted);
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: var(--leading-snug);
+        text-decoration: none;
+        transition: color var(--duration-fast) var(--ease-out);
+    }
+
+    .site-nav__link::after {
+        position: absolute;
+        right: 0;
+        bottom: 0.05rem;
+        left: 0;
+        height: 1px;
+        background-color: currentColor;
+        content: '';
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform var(--duration-base) var(--ease-out);
+    }
+
+    .site-nav__link:hover,
+    .site-nav__link:focus-visible {
+        color: var(--color-ink);
+    }
+
+    .site-nav__link:hover::after,
+    .site-nav__link:focus-visible::after {
+        transform: scaleX(1);
+    }
+
+    .site-nav__index {
+        color: var(--color-warm);
+        font-family: var(--font-mono);
+        font-size: 0.625rem;
+        letter-spacing: 0.06em;
+    }
+
+    .site-header__actions {
+        display: flex;
+        flex: none;
+        gap: var(--space-2);
+        align-items: center;
+    }
+
+    .nav-toggle {
+        display: none;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+        border: 1px solid var(--color-line-strong);
+        border-radius: var(--radius-full);
+        background-color: var(--color-surface);
+        color: var(--color-ink);
+        transition:
+            background-color var(--duration-fast) var(--ease-out),
+            border-color var(--duration-fast) var(--ease-out),
+            color var(--duration-fast) var(--ease-out);
+    }
+
+    .nav-toggle:hover {
+        border-color: var(--color-accent);
+        background-color: var(--color-accent-soft);
+        color: var(--color-accent);
+    }
+
+    .nav-toggle__bars {
+        position: relative;
+        width: 1.05rem;
+        height: 0.75rem;
+    }
+
+    .nav-toggle__bars span {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        left: 0;
+        display: block;
+        height: 1.5px;
+        border-radius: 2px;
+        background-color: currentColor;
+        transition: transform var(--duration-base) var(--ease-out);
+    }
+
+    .nav-toggle__bars span:first-child {
+        transform: translateY(calc(-50% - 3px));
+    }
+
+    .nav-toggle__bars span:last-child {
+        transform: translateY(calc(-50% + 3px));
+    }
+
+    .site-header[data-menu-open] .nav-toggle__bars span:first-child {
+        transform: translateY(-50%) rotate(45deg);
+    }
+
+    .site-header[data-menu-open] .nav-toggle__bars span:last-child {
+        transform: translateY(-50%) rotate(-45deg);
+    }
+
+    @media (max-width: 839px) {
+        .site-nav {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            left: 0;
+            display: none;
+            margin: 0;
+            padding: var(--space-2) var(--gutter) var(--space-6);
+            border-bottom: 1px solid var(--color-line);
+            background-color: var(--color-bg);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .site-header[data-menu-open] .site-nav {
+            display: block;
+        }
+
+        .site-nav__list {
+            flex-direction: column;
+            gap: 0;
+            align-items: stretch;
+        }
+
+        .site-nav__link {
+            display: flex;
+            gap: var(--space-4);
+            align-items: baseline;
+            padding: var(--space-4) 0;
+            border-bottom: 1px solid var(--color-line);
+            color: var(--color-ink);
+            font-family: var(--font-display);
+            font-size: clamp(1.75rem, 5vw, 2.15rem);
+            font-weight: 400;
+            letter-spacing: var(--tracking-tight);
+            line-height: 1.05;
+        }
+
+        .site-nav__link::after {
+            display: none;
+        }
+
+        .site-nav__link:hover,
+        .site-nav__link:focus-visible {
+            color: var(--color-accent);
+        }
+
+        .site-nav__index {
+            flex: none;
+            width: 1.4rem;
+            color: var(--color-warm);
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            letter-spacing: var(--tracking-wide);
+        }
+
+        .site-nav__list li:last-child .site-nav__link {
+            border-bottom: 0;
+        }
+
+        .nav-toggle {
+            display: inline-grid;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .site-header__inner {
+            min-height: 4.25rem;
+        }
+
+        .brand__meta {
+            display: none;
+        }
+    }
+</style>
+
+<script>
+    const header = document.querySelector<HTMLElement>('[data-site-header]');
+
+    if (header) {
+        const navToggle = header.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+        const nav = header.querySelector<HTMLElement>('#site-nav');
+        const desktopQuery = window.matchMedia('(min-width: 840px)');
+
+        if (navToggle && nav) {
+            const setOpen = (open: boolean) => {
+                header.toggleAttribute('data-menu-open', open);
+                navToggle.setAttribute('aria-expanded', String(open));
+                navToggle.setAttribute(
+                    'aria-label',
+                    open ? 'Tutup menu navigasi' : 'Buka menu navigasi',
+                );
+            };
+
+            navToggle.addEventListener('click', () => {
+                setOpen(!header.hasAttribute('data-menu-open'));
+            });
+
+            nav.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => setOpen(false));
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && header.hasAttribute('data-menu-open')) {
+                    setOpen(false);
+                    navToggle.focus();
+                }
+            });
+
+            document.addEventListener('click', (event) => {
+                if (
+                    header.hasAttribute('data-menu-open') &&
+                    event.target instanceof Node &&
+                    !header.contains(event.target)
+                ) {
+                    setOpen(false);
+                }
+            });
+
+            desktopQuery.addEventListener('change', (event) => {
+                if (event.matches) {
+                    setOpen(false);
+                }
+            });
+        }
+    }
+</script>
