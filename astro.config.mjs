@@ -1,6 +1,7 @@
 import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
+    site: 'https://www.hirafa.web.id',
     output: 'static',
     fonts: [
         {
