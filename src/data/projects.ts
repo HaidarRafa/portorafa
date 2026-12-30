@@ -48,6 +48,6 @@ export const projects: Project[] = [
         demoUrl: 'https://tugas6.hirafa.web.id',
         image: daftarTugas,
         imageAlt:
-            'Tangkapan layar halaman Daftar Tugas Kuliah dengan formulir tambah tugas dan catatan teknologi.',
+            'Tangkapan layar halaman Daftar Tugas Kuliah bertema krem dengan tombol ganti tema, formulir tambah tugas, dan catatan teknologi.',
     },
 ];
