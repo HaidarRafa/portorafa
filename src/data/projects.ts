@@ -37,7 +37,7 @@ export const projects: Project[] = [
         demoUrl: 'https://tugas7.hirafa.web.id',
         image: katalogGame,
         imageAlt:
-            'Tangkapan layar halaman Katalog Game PC dan Mobile dengan filter pencarian dan daftar game.',
+            'Tangkapan layar halaman Katalog Game bertema krem dengan header, hero, tombol ganti tema, dan filter pencarian.',
     },
     {
         id: 'daftar-tugas',
