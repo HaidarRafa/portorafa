@@ -80,35 +80,76 @@
 </style>
 
 <script>
+    type Theme = 'light' | 'dark';
+
     const STORAGE_KEY = 'theme';
+    const COOKIE_KEY = 'theme';
+    const SHARED_DOMAIN = 'hirafa.web.id';
+    const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
     const root = document.documentElement;
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
     const toggles = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
 
-    const getStoredTheme = (): 'light' | 'dark' | null => {
+    const isTheme = (value: string | null | undefined): value is Theme =>
+        value === 'light' || value === 'dark';
+
+    const getCookieTheme = (): Theme | null => {
         try {
-            const value = localStorage.getItem(STORAGE_KEY);
-            return value === 'light' || value === 'dark' ? value : null;
+            const prefix = `${COOKIE_KEY}=`;
+            const item = document.cookie.split('; ').find((row) => row.startsWith(prefix));
+            if (item === undefined) return null;
+            const value = decodeURIComponent(item.slice(prefix.length));
+            return isTheme(value) ? value : null;
         } catch {
             return null;
         }
     };
 
-    const getSystemTheme = (): 'light' | 'dark' => (mediaQuery.matches ? 'dark' : 'light');
-
-    const getTheme = (): 'light' | 'dark' => (root.dataset.theme === 'dark' ? 'dark' : 'light');
-
-    const storeTheme = (theme: 'light' | 'dark') => {
+    const getLocalTheme = (): Theme | null => {
         try {
-            localStorage.setItem(STORAGE_KEY, theme);
-            return true;
+            const value = localStorage.getItem(STORAGE_KEY);
+            return isTheme(value) ? value : null;
         } catch {
-            return false;
+            return null;
         }
     };
 
+    const storeLocalTheme = (theme: Theme): void => {
+        try {
+            localStorage.setItem(STORAGE_KEY, theme);
+        } catch {
+            return;
+        }
+    };
+
+    const storeCookieTheme = (theme: Theme): void => {
+        try {
+            const host = window.location.hostname;
+            const domain =
+                host === SHARED_DOMAIN || host.endsWith(`.${SHARED_DOMAIN}`)
+                    ? `; Domain=.${SHARED_DOMAIN}`
+                    : '';
+            const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+
+            document.cookie = `${COOKIE_KEY}=${theme}; Path=/; Max-Age=${COOKIE_MAX_AGE}; SameSite=Lax${domain}${secure}`;
+        } catch {
+            return;
+        }
+    };
+
+    const getStoredTheme = (): Theme | null => getCookieTheme() ?? getLocalTheme();
+
+    const storeTheme = (theme: Theme): void => {
+        storeLocalTheme(theme);
+        storeCookieTheme(theme);
+    };
+
+    const getSystemTheme = (): Theme => (mediaQuery.matches ? 'dark' : 'light');
+
+    const getTheme = (): Theme => (root.dataset.theme === 'dark' ? 'dark' : 'light');
+
     const syncControls = () => {
-        const nextTheme = getTheme() === 'dark' ? 'light' : 'dark';
+        const nextTheme: Theme = getTheme() === 'dark' ? 'light' : 'dark';
         const label = `Aktifkan tema ${nextTheme === 'dark' ? 'gelap' : 'terang'}`;
 
         toggles.forEach((toggle) => {
@@ -117,24 +158,67 @@
         });
     };
 
-    const applyTheme = (theme: 'light' | 'dark') => {
+    const applyTheme = (theme: Theme) => {
         root.dataset.theme = theme;
         syncControls();
     };
 
+    const applySharedTheme = () => {
+        const stored = getStoredTheme();
+
+        if (stored !== null) {
+            if (getLocalTheme() !== stored) storeLocalTheme(stored);
+            applyTheme(stored);
+            return;
+        }
+
+        applyTheme(getSystemTheme());
+    };
+
+    if (getCookieTheme() === null) {
+        const localTheme = getLocalTheme();
+        if (localTheme !== null) storeCookieTheme(localTheme);
+    }
+
+    const initialTheme = getStoredTheme();
+    if (initialTheme !== null) {
+        applyTheme(initialTheme);
+    } else {
+        syncControls();
+    }
+
     toggles.forEach((toggle) => {
         toggle.addEventListener('click', () => {
-            const nextTheme = getTheme() === 'dark' ? 'light' : 'dark';
+            const nextTheme: Theme = getTheme() === 'dark' ? 'light' : 'dark';
             storeTheme(nextTheme);
             applyTheme(nextTheme);
         });
     });
 
     mediaQuery.addEventListener('change', () => {
-        if (!getStoredTheme()) {
-            applyTheme(getSystemTheme());
-        }
+        if (getStoredTheme() === null) applyTheme(getSystemTheme());
     });
 
-    syncControls();
+    window.addEventListener('storage', (event) => {
+        if (event.key !== STORAGE_KEY) return;
+
+        if (isTheme(event.newValue)) {
+            storeCookieTheme(event.newValue);
+            applyTheme(event.newValue);
+            return;
+        }
+
+        applySharedTheme();
+    });
+
+    const refreshSharedTheme = () => {
+        if (document.visibilityState === 'hidden') return;
+        applySharedTheme();
+    };
+
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) refreshSharedTheme();
+    });
+
+    window.addEventListener('focus', refreshSharedTheme);
 </script>
