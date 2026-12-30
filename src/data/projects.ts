@@ -25,7 +25,7 @@ export const projects: Project[] = [
         demoUrl: 'https://tugas8.hirafa.web.id',
         image: hirafaLibrary,
         imageAlt:
-            'Tangkapan layar halaman Beranda Hirafa Library dengan ringkasan koleksi dan fitur proyek.',
+            'Tangkapan layar halaman Beranda Hirafa Library bertema krem dengan statistik koleksi dan navigasi utama.',
     },
     {
         id: 'katalog-game',
